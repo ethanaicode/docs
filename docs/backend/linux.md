@@ -3652,6 +3652,15 @@ openssl req -in server.csr -noout -text
 
 ### 管理与处理证书文件
 
+#### 合并证书链生成 `fullchain.pem`
+
+如果证书由多个文件组成（主证书 + 中间证书）：
+
+```bash
+# 顺序必须正确：主证书在前，中间证书在后
+cat certificate.txt certificate_chain.txt > fullchain.pem
+```
+
 #### 去除私钥密码保护（解密私钥）
 
 如果私钥文件开头是：
@@ -3664,16 +3673,7 @@ openssl req -in server.csr -noout -text
 可以用以下命令解密：
 
 ```bash
-openssl rsa -in private_key.txt -out privkey.pem
-```
-
-#### 合并证书链生成 `fullchain.pem`
-
-如果证书由多个文件组成（主证书 + 中间证书）：
-
-```bash
-# 顺序必须正确：主证书在前，中间证书在后
-cat certificate.txt certificate_chain.txt > fullchain.pem
+openssl rsa -in private_key.txt -out privkey.key
 ```
 
 #### 将 .pfx \/ .p12 转换为 Nginx 可用格式
