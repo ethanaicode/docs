@@ -1676,6 +1676,8 @@ Linux（Ubuntu）：
 md5sum file.zip
     # macOS（Darwin）
 md5 file.zip
+    # windows（cmd）
+certutil -hashfile file.zip MD5
 
 # ============================================
 # 查看文件 SHA-256
@@ -1683,6 +1685,8 @@ md5 file.zip
 sha256sum file.zip
     # macOS（Darwin）
 shasum -a 256 file.zip
+    # windows（cmd）
+certutil -hashfile file.zip SHA256
 
 # ============================================
 # 比较两个文件的 Hash
@@ -1690,6 +1694,9 @@ shasum -a 256 file.zip
 md5sum file1.zip file2.zip
     # macOS（Darwin）
 md5 file1.zip file2.zip
+    # windows（cmd）
+certutil -hashfile file1.zip MD5
+certutil -hashfile file2.zip MD5
 ```
 
 #### 比较两个文件内容是否相同
