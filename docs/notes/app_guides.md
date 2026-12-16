@@ -517,20 +517,27 @@ Wireshark 提供了强大的过滤器功能，可以帮助我们快速定位到�
 
 **基础过滤**
 
-- `tcp && ip.dst == 192.168.0.1`: 过滤出 TCP 协议的数据包，并且目标 IP 为 `192.168.0.1` 的数据包
+```bash
+# ============================================================
+# 过滤出 TCP 协议并且目标 IP 为 192.168.0.1 的数据包
+tcp && ip.dst == 192.168.0.1
+http && (ip.src == 192.168.0.1 || ip.dst == 192.168.0.1 )
 
-- `http && (ip.src == 192.168.0.1 || ip.dst == 192.168.0.1 )`: 过滤出 HTTP 协议的数据包，并且源 IP 或目标 IP 为 `192.168.0.1` 的数据包
+# ============================================================
+# 过滤出 uri 包含 `/path/to` 的 HTTP 请求数据包
+http.request.uri contains "/path/to"
+# 不区分大小写匹配
+http.request.uri matches "(?i)/path/to"
 
-**根据域名过滤**
-
-- `dns.qry.name == "example.com"`: 过滤出 DNS 查询域名为 `example.com` 的数据包
-
-- `http.host == "example.com"`: 过滤出 HTTP 请求的 Host 为 `example.com` 的数据包（只有未加密的 HTTP 请求才能看到）
-
-- `tls.handshake.extensions_server_name == "example.com"`: 过滤出 TLS 握手的域名为 `example.com` 的数据包
-
-  对于 HTTPS 流量，只有在 TLS 握手阶段才能获取 SNI。如果通信已加密，除非使用解密密钥，否则无法直接查看明文 `Host` 信息
-
+# ============================================================
+# 过滤出 DNS 查询域名为 `example.com` 的数据包
+dns.qry.name == "example.com"
+# 过滤出 HTTP 请求的 Host 为 `example.com` 的数据包（只有未加密的 HTTP 请求才能看到）
+http.host == "example.com"
+# 过滤出 TLS 握手的域名为 `example.com` 的数据包
+# 对于 HTTPS 流量，只有在 TLS 握手阶段才能获取 SNI。如果通信已加密，除非使用解密密钥，否则无法直接查看明文 `Host` 信息
+tls.handshake.extensions_server_name == "example.com"
+```
 ### 查看数据
 
 **查看请求头/响应头**
