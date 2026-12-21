@@ -1515,6 +1515,9 @@ grep -rl "example.com" /path/to/directory
 grep -a "text" filename
 # 查找以 "sc" 开头的数字
 grep -a "sc[0-9]*" filename
+# 递归查找目录下包含 "example.com" 的文件，排除 node_modules 目录和 .log 文件
+grep -Er "example.com" /path/to/directory --exclude-dir=node_modules --exclude='*.log'
+
 ```
 
 还可以结合 `find` 命令限定文件格式，例如:
